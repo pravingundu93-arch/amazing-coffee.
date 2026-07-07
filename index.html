@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazing Coffee Day | Premium Brews & Rich Animations</title>
+  <meta name="description" content="Savor the ultimate coffee experience at Amazing Coffee Day. Premium Arabica beans, custom brewer simulator, and rich interactive animations.">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="progress-bar"></div>
+
+  <!-- HEADER / NAV -->
+  <header id="header">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <!-- SVG Coffee Logo -->
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 21h18v-2H2v2zM20 8h-2V5h2c.55 0 1 .45 1 1v1c0 .55-.45 1-1 1zm-1.5 4.5c0-.28-.22-.5-.5-.5V9h2v1c0 1.66-1.34 3-3 3-.55 0-1-.45-1-1V4c0-1.11-.89-2-2-2H4c-1.11 0-2 .89-2 2v7c0 1.66 1.34 3 3 3h9c.55 0 1 .45 1 1v2c0 1.11-.89 2-2 2H5c-1.11 0-2-.89-2-2h13c1.11 0 2-.89 2-2v-2.5c.83 0 1.5-.67 1.5-1.5v-2c0-.83-.67-1.5-1.5-1.5z"/>
+        </svg>
+        <span>Amazing Coffee Day</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#brewer">Virtual Brewer</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <!-- Shopping Bag trigger -->
+      <button class="cart-trigger" id="cart-trigger" aria-label="Shopping Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-media"></div>
+    
+    <!-- Floating decorative beans using inline SVG -->
+    <div class="floating-element bean-1">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(15deg);">
+        <ellipse cx="25" cy="25" rx="20" ry="12" fill="hsl(35, 75%, 25%)"/>
+        <path d="M7 25C15 28 35 22 43 25" stroke="hsl(35, 75%, 12%)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="floating-element bean-2">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-45deg);">
+        <ellipse cx="25" cy="25" rx="18" ry="11" fill="hsl(35, 75%, 20%)"/>
+        <path d="M8 25C16 27 34 23 42 25" stroke="hsl(35, 75%, 10%)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="floating-element bean-3">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(80deg);">
+        <ellipse cx="25" cy="25" rx="22" ry="13" fill="hsl(35, 75%, 30%)"/>
+        <path d="M6 25C14 29 36 21 44 25" stroke="hsl(35, 75%, 15%)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="eyebrow" id="hero-eyebrow">
+          <span>Est. 2025</span>
+          <span style="opacity: 0.3;">•</span>
+          <span>Freshly Brewed</span>
+        </div>
+        <h1 id="hero-title">Your Perfect<br><span>Coffee</span> Experience</h1>
+        <p id="hero-description">Freshly brewed happiness, crafted with passion and served with warmth. Explore our curated selections or step into the lab to design your bespoke caffeine dose.</p>
+        <div class="cta-group" id="hero-ctas">
+          <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+          <a href="#brewer" class="btn btn-secondary">Brew Virtually</a>
+        </div>
+      </div>
+
+      <div class="hero-graphic">
+        <div class="steam-wrap">
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+        </div>
+        <svg class="hero-graphic-cup" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Premium glowing coffee cup vector representation -->
+          <circle cx="150" cy="150" r="120" fill="url(#circle-grad)" opacity="0.1"/>
+          <!-- Saucer -->
+          <path d="M50 220C50 220 70 240 150 240C230 240 250 220 250 220H50Z" fill="var(--text-light)" opacity="0.25"/>
+          <!-- Cup base/outline -->
+          <path d="M80 100H220L200 200C200 210 190 220 180 220H120C110 220 100 210 100 200L80 100Z" fill="url(#cup-grad)"/>
+          <!-- Cup handle -->
+          <path d="M220 120C240 120 255 135 255 155C255 175 240 190 220 190" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Coffee surface glow -->
+          <ellipse cx="150" cy="105" rx="63" ry="12" fill="var(--primary)" opacity="0.8"/>
+          
+          <defs>
+            <radialGradient id="circle-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--primary)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="cup-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="hsl(20, 20%, 18%)"/>
+              <stop offset="100%" stop-color="hsl(20, 25%, 10%)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <div class="about-container">
+      <div class="about-img-wrap">
+        <img class="about-img" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80&auto=format&fit=crop" alt="Coffee Crafting" loading="lazy">
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <div class="eyebrow">Who We Are</div>
+          <h2 class="section-title">Crafting Perfect Moments</h2>
+        </div>
+        <p>At Amazing Coffee Day, we believe coffee is more than just a morning routine. It's a craft, an art form, and a shared language. We source single-origin specialty beans from organic farms, roasting them locally to unlock complex notes of chocolate, caramel, citrus, and spice.</p>
+        <p>From precision espresso extractions to soothing herbal teas, every beverage is made with meticulous care. Whether you're seeking a quiet space to work, catching up with close friends, or looking to customize your ideal roast, we are here to make your day amazing.</p>
+        
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">10k+</div>
+            <div class="stat-label">Cups Brewed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Arabica Beans</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIRTUAL BREWER (WOW INTERACTIVE COMPONENT) -->
+  <section id="brewer" class="brewer-section">
+    <div class="brewer-container">
+      <div class="section-header" style="text-align: center;">
+        <div class="eyebrow" style="margin: 0 auto 1rem;">Caffeine Laboratory</div>
+        <h2 class="section-title">The Virtual Coffee Brewer</h2>
+      </div>
+
+      <div class="brewer-grid">
+        <!-- Visual display of the cup contents -->
+        <div class="brewer-visual">
+          <div class="brewer-cup-canvas">
+            <div class="glass-cup">
+              <div class="liquid-layer layer-foam" id="foam-layer"></div>
+              <div class="liquid-layer layer-milk" id="milk-layer"></div>
+              <div class="liquid-layer layer-espresso" id="espresso-layer"></div>
+              <div class="liquid-layer layer-caramel" id="caramel-layer"></div>
+            </div>
+            <div class="glass-handle"></div>
+            <div class="cup-shadow"></div>
+          </div>
+          <div class="drink-result">
+            <span>Your Creation:</span>
+            <div class="drink-name" id="drink-title">Empty Cup</div>
+          </div>
+        </div>
+
+        <!-- Sliders controlling heights of liquid -->
+        <div class="brewer-controls">
+          <div class="brewer-intro">
+            <h3>Mix Your Ingredients</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">Adjust the ratios to watch the beverage build dynamically. Discover pre-set recipes like Cappuccino, Latte, Macchiato, or brew your own recipe!</p>
+          </div>
+
+          <div class="control-item">
+            <div class="control-label-wrap">
+              <span class="control-label">Caramel & Syrup</span>
+              <span class="control-val" id="val-caramel">0%</span>
+            </div>
+            <input type="range" class="brewer-slider" id="slider-caramel" min="0" max="100" value="0">
+          </div>
+
+          <div class="control-item">
+            <div class="control-label-wrap">
+              <span class="control-label">Espresso Strength</span>
+              <span class="control-val" id="val-espresso">0%</span>
+            </div>
+            <input type="range" class="brewer-slider" id="slider-espresso" min="0" max="100" value="0">
+          </div>
+
+          <div class="control-item">
+            <div class="control-label-wrap">
+              <span class="control-label">Steamed Milk</span>
+              <span class="control-val" id="val-milk">0%</span>
+            </div>
+            <input type="range" class="brewer-slider" id="slider-milk" min="0" max="100" value="0">
+          </div>
+
+          <div class="control-item">
+            <div class="control-label-wrap">
+              <span class="control-label">Whipped Foam</span>
+              <span class="control-val" id="val-foam">0%</span>
+            </div>
+            <input type="range" class="brewer-slider" id="slider-foam" min="0" max="100" value="0">
+          </div>
+
+          <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" style="flex: 1; padding: 0.8rem; min-width: 80px;" id="reset-brew">Reset</button>
+            <button class="btn btn-primary" style="flex: 1; padding: 0.8rem; min-width: 100px;" id="preset-cappuccino">Cappuccino</button>
+            <button class="btn btn-primary" style="flex: 1; padding: 0.8rem; min-width: 100px;" id="preset-latte">Latte</button>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%; padding: 1rem; margin-top: 0.5rem; background: linear-gradient(135deg, var(--primary), var(--accent));" id="order-creation-btn">Order Your Creation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="menu">
+    <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+      <div class="eyebrow" style="margin: 0 auto 1rem;">Our Selection</div>
+      <h2 class="section-title">Explore Our Drinks</h2>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="all">All Drinks</button>
+      <button class="filter-btn" data-filter="coffee">Coffee</button>
+      <button class="filter-btn" data-filter="tea">Tea Selection</button>
+    </div>
+
+    <!-- Drinks Grid -->
+    <div class="menu-grid" id="menu-grid">
+      <!-- Coffee Items -->
+      <div class="menu-card" data-category="coffee">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=320&q=80&auto=format&fit=crop" alt="Normal Coffee" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Normal Coffee</h3>
+            <span class="menu-card-price" data-price="3.50">$3.50</span>
+          </div>
+          <p class="menu-card-desc">Classic house brew, smooth and full-bodied, served with hot milk.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="coffee">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=320&q=80&auto=format&fit=crop" alt="Black Coffee" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Black Coffee</h3>
+            <span class="menu-card-price" data-price="3.00">$3.00</span>
+          </div>
+          <p class="menu-card-desc">Robust Americano style extraction, served hot without milk or dairy.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="coffee">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=320&q=80&auto=format&fit=crop" alt="Cappuccino" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Cappuccino</h3>
+            <span class="menu-card-price" data-price="4.50">$4.50</span>
+          </div>
+          <p class="menu-card-desc">Balanced double espresso shot, steamed velvet milk, and thick foam layer.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="coffee">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=320&q=80&auto=format&fit=crop" alt="Latte" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Latte</h3>
+            <span class="menu-card-price" data-price="4.25">$4.25</span>
+          </div>
+          <p class="menu-card-desc">Creamy signature espresso with generous silky micro-foam, delicate flavor.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="coffee">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&h=320&q=80&auto=format&fit=crop" alt="Espresso" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Espresso</h3>
+            <span class="menu-card-price" data-price="2.75">$2.75</span>
+          </div>
+          <p class="menu-card-desc">Pure, highly concentrated single shot extraction of premium roast bean.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tea Items -->
+      <div class="menu-card" data-category="tea">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&h=320&q=80&auto=format&fit=crop" alt="Green Tea" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Green Tea</h3>
+            <span class="menu-card-price" data-price="3.25">$3.25</span>
+          </div>
+          <p class="menu-card-desc">Organic Japanese Sencha leaves, offering a light, grassy, and refreshing cup.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="tea">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&h=320&q=80&auto=format&fit=crop" alt="Regular Tea" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Regular Tea</h3>
+            <span class="menu-card-price" data-price="2.50">$2.50</span>
+          </div>
+          <p class="menu-card-desc">Traditional rich black tea, brewed strong and rounded with full milk.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="tea">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=400&h=320&q=80&auto=format&fit=crop" alt="Black Tea" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Black Tea</h3>
+            <span class="menu-card-price" data-price="2.25">$2.25</span>
+          </div>
+          <p class="menu-card-desc">Bold Assam black tea leaves, robust, malty profile, served without milk.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="tea">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=320&q=80&auto=format&fit=crop" alt="Lemon Tea" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Lemon Tea</h3>
+            <span class="menu-card-price" data-price="2.95">$2.95</span>
+          </div>
+          <p class="menu-card-desc">Tangy black tea infusion with natural squeezed lemon juice and raw honey.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="tea">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=320&q=80&auto=format&fit=crop" alt="Ginger Tea" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-header">
+            <h3 class="menu-card-title">Ginger Tea</h3>
+            <span class="menu-card-price" data-price="3.10">$3.10</span>
+          </div>
+          <p class="menu-card-desc">Fiery organic ginger root extract steeped in warm black tea, soothing taste.</p>
+          <div class="order-btn-wrap">
+            <button class="btn-card-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section id="reviews" class="reviews-section">
+    <div class="reviews-container">
+      <div class="section-header" style="text-align: center;">
+        <div class="eyebrow" style="margin: 0 auto 1rem;">Customer Love</div>
+        <h2 class="section-title">Reviews & Feedback</h2>
+      </div>
+
+      <div class="reviews-grid-wrap">
+        <!-- Existing Reviews -->
+        <div class="reviews-grid" id="reviews-grid">
+          <div class="review-card">
+            <div class="review-header">
+              <span class="review-author">Elena Rostova</span>
+              <div class="review-rating">★★★★★</div>
+            </div>
+            <p class="review-text">"The Virtual Brewer is so cool! I designed my custom Caramel Macchiato and ordered it. Tasted exactly like I wanted. Brilliant page!"</p>
+            <span class="review-date">June 26, 2026</span>
+          </div>
+          
+          <div class="review-card">
+            <div class="review-header">
+              <span class="review-author">Marcus Vance</span>
+              <div class="review-rating">★★★★★</div>
+            </div>
+            <p class="review-text">"Outstanding double espresso. The atmosphere is warm, the dark glassmorphic design is beautiful, and the beans are top quality. Highly recommended!"</p>
+            <span class="review-date">June 25, 2026</span>
+          </div>
+        </div>
+
+        <!-- Review Submission Form -->
+        <div class="review-form-wrap">
+          <h3>Share Your Experience</h3>
+          <form id="review-submit-form">
+            <div class="form-group">
+              <label for="review-name">Name</label>
+              <input type="text" id="review-name" class="form-input" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label for="review-rating-select">Rating</label>
+              <select id="review-rating-select" class="form-input">
+                <option value="5">5 Stars - Amazing</option>
+                <option value="4">4 Stars - Very Good</option>
+                <option value="3">3 Stars - Good</option>
+                <option value="2">2 Stars - Average</option>
+                <option value="1">1 Star - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="review-comment">Your Review</label>
+              <textarea id="review-comment" class="form-input" placeholder="What did you think of our brews?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Post Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="section-header">
+          <div class="eyebrow">Get In Touch</div>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+        <p style="color: var(--text-muted); line-height: 1.8;">Have a request, query, or want to reserve a spot for a coffee tasting session? Reach out directly or complete the reservation form.</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Phone</strong>
+              <a href="tel:8422047610">8422047610</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <a href="mailto:pravingundu93@gmail.com">pravingundu93@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap">
+        <h3 class="contact-form-title">Send a Message</h3>
+        <form id="coffee-contact-form">
+          <div class="form-group-grid">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="coffee-preference">Favorite Coffee Drink</label>
+            <select id="coffee-preference" class="form-input">
+              <option value="latte">Latte</option>
+              <option value="cappuccino">Cappuccino</option>
+              <option value="espresso">Espresso</option>
+              <option value="black-coffee">Black Coffee</option>
+              <option value="tea">Tea</option>
+              <option value="custom">Bespoke Brewer Creation</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-input" placeholder="Hi, I would love to buy some organic beans..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <a href="#hero" class="footer-logo">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 21h18v-2H2v2zM20 8h-2V5h2c.55 0 1 .45 1 1v1c0 .55-.45 1-1 1zm-1.5 4.5c0-.28-.22-.5-.5-.5V9h2v1c0 1.66-1.34 3-3 3-.55 0-1-.45-1-1V4c0-1.11-.89-2-2-2H4c-1.11 0-2 .89-2 2v7c0 1.66 1.34 3 3 3h9c.55 0 1 .45 1 1v2c0 1.11-.89-2-2 2H5c-1.11 0-2-.89-2-2h13c1.11 0 2-.89 2-2v-2.5c.83 0 1.5-.67 1.5-1.5v-2c0-.83-.67-1.5-1.5-1.5z"/>
+        </svg>
+        <span>Amazing Coffee Day</span>
+      </a>
+      
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#brewer">Virtual Brewer</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Amazing Coffee Day. All rights reserved.</p>
+      <p>Crafted with <span>♥</span> & rich animations.</p>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Orders</h3>
+      <button class="cart-close" id="cart-close" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-items-container">
+      <div class="cart-empty" id="cart-empty-message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 48px; height: 48px; opacity: 0.3; margin-bottom: 1rem;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+        <p style="font-weight: 600; font-size: 1rem;">Your cart is empty</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Add items from our menu or mix a custom recipe!</p>
+      </div>
+      <!-- List items injected here dynamically -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Delivery / Tax (10%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="cart-total-row final-total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="cart-checkout-btn" style="width: 100%; border-radius: 12px; font-size: 0.9rem;">Proceed to Checkout</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- GSAP CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
